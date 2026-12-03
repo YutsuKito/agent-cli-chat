@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e1015"><title>Agent CLI Chat</title><link rel="stylesheet" href="/chat.css"><script type="module" src="/chat.mjs"></script></head>
+<body>
+<main class="workspace">
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true">&gt;_</span><div><p class="overline">AGENT CLI</p><h1>Chat</h1></div></div><span id="status" class="pill" role="status">Conectando…</span></header>
+<section class="panel" aria-label="Chat de agentes">
+<div class="toolbar">
+<label>Provedor<select id="agent" disabled aria-label="Provedor"><option value="">Carregando…</option></select></label>
+<label>Modelo<select id="model" disabled aria-label="Modelo"><option value="">Padrão da CLI</option></select></label>
+<button id="clear" class="quiet" disabled type="button">Novo chat</button>
+</div>
+<div id="lock" class="lock" hidden>
+ <h2>Entrar no chat local</h2><p>Use o token local do arquivo <code>.env</code> ou reinicie pelo terminal para abrir o navegador automaticamente.</p>
+ <form id="login"><label for="key" class="sr">Token local</label><input id="key" type="password" autocomplete="off" placeholder="Token local" required><button type="submit">Entrar</button></form>
+ <p id="login-error" role="status"></p>
+</div>
+<div id="messages" class="messages" role="log" aria-label="Conversa" aria-live="polite">
+ <div id="empty" class="empty"><span class="mark" aria-hidden="true">✦</span><p class="overline">SEU ESPAÇO DE TRABALHO</p><h2>O que vamos fazer?</h2><p>Escolha um agente e um modelo, depois comece a conversa.</p></div>
+</div>
+<form id="composer" class="composer">
+ <label for="prompt" class="sr">Sua mensagem</label><textarea id="prompt" rows="2" maxlength="6000" placeholder="Escreva uma mensagem…" disabled></textarea>
+ <div class="compose-meta"><span>Enter envia · Shift + Enter pula linha</span><button id="send" type="submit" disabled>Enviar</button></div>
+</form>
+</section>
+<footer><span>Executado no seu computador</span><span id="agent-info" role="status"></span></footer>
+</main>
+</body>
+</html>

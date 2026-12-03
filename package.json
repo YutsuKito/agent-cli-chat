@@ -1,0 +1,15 @@
+{
+  "name": "agent-cli-chat",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "setup": "node setup.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test test.mjs",
+    "bridge": "node --env-file-if-exists=.env bridge.mjs"
+  }
+}

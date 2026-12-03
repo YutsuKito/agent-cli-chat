@@ -1,0 +1,13 @@
+{
+  "tarefas_local": {
+    "description": "Exemplo de um app de tarefas local; substitua o endpoint pelo adaptador do seu app.",
+    "endpoint": "http://127.0.0.1:8770/agent-actions",
+    "token_env": "APP_ACTION_TAREFAS_TOKEN",
+    "actions": {
+      "criar_tarefa": {
+        "description": "Cria uma tarefa no app com o título informado.",
+        "fields": {"titulo": {"type": "string", "required": true}}
+      }
+    }
+  }
+}
