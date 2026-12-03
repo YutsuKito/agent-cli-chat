@@ -8,8 +8,11 @@
 <div class="toolbar">
 <label>Provedor<select id="agent" disabled aria-label="Provedor"><option value="">Carregando…</option></select></label>
 <label>Modelo<select id="model" disabled aria-label="Modelo"><option value="">Padrão da CLI</option></select></label>
+<label id="effort-field">Esforço<select id="effort" disabled aria-label="Esforço"><option value="">Padrão da CLI</option></select></label>
+<label>Modo<select id="mode" disabled aria-label="Modo"><option value="approval">Solicitar aprovação</option><option value="yolo">Yolo</option></select></label>
 <button id="clear" class="quiet" disabled type="button">Novo chat</button>
 </div>
+<p id="yolo-note" class="warn" hidden>Yolo: a CLI executa comandos e altera arquivos sem pedir aprovação, com as mesmas ferramentas do seu computador.</p>
 <div id="lock" class="lock" hidden>
  <h2>Entrar no chat local</h2><p>Use o token local do arquivo <code>.env</code> ou reinicie pelo terminal para abrir o navegador automaticamente.</p>
  <form id="login"><label for="key" class="sr">Token local</label><input id="key" type="password" autocomplete="off" placeholder="Token local" required><button type="submit">Entrar</button></form>
@@ -18,12 +21,13 @@
 <div id="messages" class="messages" role="log" aria-label="Conversa" aria-live="polite">
  <div id="empty" class="empty"><span class="mark" aria-hidden="true">✦</span><p class="overline">SEU ESPAÇO DE TRABALHO</p><h2>O que vamos fazer?</h2><p>Escolha um agente e um modelo, depois comece a conversa.</p></div>
 </div>
+<section id="approvals" class="approvals" aria-label="Aprovações pendentes" hidden></section>
 <form id="composer" class="composer">
  <label for="prompt" class="sr">Sua mensagem</label><textarea id="prompt" rows="2" maxlength="6000" placeholder="Escreva uma mensagem…" disabled></textarea>
  <div class="compose-meta"><span>Enter envia · Shift + Enter pula linha</span><button id="send" type="submit" disabled>Enviar</button></div>
 </form>
 </section>
-<footer><span>Executado no seu computador</span><span id="agent-info" role="status"></span></footer>
+<footer><div class="foot-left"><span id="workdir">Executado no seu computador</span><span id="session-cost">Custo informado pela CLI: —</span></div><span id="agent-info" role="status"></span></footer>
 </main>
 </body>
 </html>
